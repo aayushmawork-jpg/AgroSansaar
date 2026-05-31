@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSansar - Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); min-height: 100vh; }
+        .chat-card { border: none; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+        .brand { color: #2e7d32; font-weight: 700; }
+        .btn-agro { background-color: #2e7d32; border-color: #2e7d32; color: #fff; }
+        .btn-agro:hover { background-color: #1b5e20; border-color: #1b5e20; }
+        #messages { height: 340px; overflow-y: auto; padding: 1rem; background: #f8f9fa; border-radius: 0.75rem; }
+        .msg { margin-bottom: 0.6rem; display: flex; }
+        .msg.user { justify-content: flex-end; }
+        .bubble { padding: 0.5rem 0.9rem; border-radius: 1rem; max-width: 80%; white-space: pre-wrap; }
+        .msg.user .bubble { background: #2e7d32; color: #fff; }
+        .msg.bot .bubble { background: #fff; border: 1px solid #ddd; }
+        #micBtn.listening { background: #c62828; color: #fff; border-color: #c62828; }
+    </style>
+</head>
+<body>
+   
+    <div class="container py-5" style="max-width: 680px;">
+        <div class="text-center mb-4">
+            <div style="font-size: 3rem;">🌿</div>
+            <h1 class="brand">AgroSansar Chat</h1>
+            <p class="text-secondary">Type or speak a farming question in English or Nepali.</p>
+        </div>
+
+        <div class="card chat-card p-3">
+            <div class="d-flex justify-content-center gap-3 mb-2">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="lang" id="langEn" value="en" checked>
+                    <label class="form-check-label" for="langEn">English</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="lang" id="langNe" value="ne">
+                    <label class="form-check-label" for="langNe">नेपाली (Nepali)</label>
+                </div>
+            </div>
+
+            <div class="form-check text-center mb-3">
+                <input class="form-check-input" type="checkbox" id="speakToggle">
+                <label class="form-check-label" for="speakToggle">🔊 Read answers aloud</label>
+            </div>
+
+            <div id="messages">
+                <div class="msg bot"><div class="bubble">Namaste! Type or tap the mic 🎤 and ask me anything about farming. 🌱</div></div>
+            </div>
+
+            <div class="input-group mt-3">
+                <input type="text" id="userInput" class="form-control" placeholder="Type your question..." autocomplete="off">
+                <button class="btn btn-outline-success" id="micBtn" onclick="startListening()" title="Speak">🎤</button>
+                <button class="btn btn-agro" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/" class="text-secondary">&larr; Back to home</a>
+        </div>
+    </div>
+
+    <script>
+        const messages = document.getElementById("messages");
+        const input = document.getElementById("userInput");
+        const micBtn = document.getElementById("micBtn");
+        const history = [];
+
+        function langCode() {
+            const lang = document.querySelector('input[name="lang"]:checked').value;
+            return lang === "ne" ? "ne-NP" : "en-US";
+        }
+
+        function addMessage(text, who) {
+            const div = document.createElement("div");
+            div.className = "msg " + who;
+            div.innerHTML = '<div class="bubble"></div>';
+            div.querySelector(".bubble").textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // ---- Speak the bot's answer aloud ----
+        function speakText(text) {
+            if (!("speechSynthesis" in window)) return;
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = langCode();
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(u);
+        }
+
+        async function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+            const lang = document.querySelector('input[name="lang"]:checked').value;
+            addMessage(text, "user");
+            history.push({ role: "user", text: text });
+            input.value = "";
+            addMessage("...", "bot");
+            const thinking = messages.lastChild;
+            try {
+                const res = await fetch("/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ lang: lang, history: history })
+                });
+                const data = await res.json();
+                thinking.querySelector(".bubble").textContent = data.response;
+                history.push({ role: "model", text: data.response });
+                if (document.getElementById("speakToggle").checked) speakText(data.response);
+            } catch (e) {
+                thinking.querySelector(".bubble").textContent = "Sorry, something went wrong.";
+            }
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // ---- Listen to the farmer's voice ----
+        function startListening() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) { alert("Voice input needs Chrome or Edge."); return; }
+            const rec = new SR();
+            rec.lang = langCode();
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            micBtn.classList.add("listening");
+            input.placeholder = "Listening...";
+            rec.start();
+            rec.onresult = function(e) {
+                input.value = e.results[0][0].transcript;
+                sendMessage();
+            };
+            rec.onend = function() {
+                micBtn.classList.remove("listening");
+                input.placeholder = "Type your question...";
+            };
+            rec.onerror = function() {
+                micBtn.classList.remove("listening");
+                input.placeholder = "Type your question...";
+            };
+        }
+
+        input.addEventListener("keydown", function(e) {
+            if (e.key === "Enter") sendMessage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "namaste", "namaskar", "hey", "good morning", "good day", "good evening", "hi there", "greetings"],
+      "response": "Namaste! I am AgroSansar, your farming assistant. You can ask me about watering, fertilizer, pests, planting seasons, soil, harvest, and more. How can I help you today?"
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "see you later", "talk later", "that is all", "ok bye", "thanks bye"],
+      "response": "Goodbye! Wishing you a healthy harvest. Come back anytime you need farming help."
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thank you", "thanks", "thank you so much", "thanks a lot", "that helps", "great help", "very helpful", "i appreciate it"],
+      "response": "You are most welcome! Happy farming."
+    },
+    {
+      "tag": "watering",
+      "patterns": ["how often should i water", "watering schedule", "when to water plants", "how much water do crops need", "is my plant getting enough water", "watering tips", "how to water", "water requirement", "do i need to water daily", "when should i irrigate", "irrigation advice", "what is the best way to water"],
+      "response": "Most vegetable crops need about 2 to 3 cm of water per week. Water early in the morning, water the soil rather than the leaves, and check that the top few centimetres of soil are moist but not soggy."
+    },
+    {
+      "tag": "fertilizer",
+      "patterns": ["which fertilizer should i use", "how to fertilize", "best fertilizer for vegetables", "when to add fertilizer", "compost or chemical fertilizer", "manure tips", "what is fertilizer", "what is fertiliser", "fertiliser advice", "which fertiliser is best", "how much fertilizer to use", "npk fertilizer", "organic manure"],
+      "response": "Mix well-rotted compost or farmyard manure into the soil before planting. For most vegetables, a balanced NPK fertilizer works well. Avoid over-fertilizing, as too much nitrogen gives leafy growth but few fruits."
+    },
+    {
+      "tag": "pests",
+      "patterns": ["how to control pests", "insects are eating my plants", "natural pest control", "my crop has bugs", "how to remove insects", "pest problem", "what is pest control", "insects on leaves", "bugs on plants", "how to get rid of insects", "pest management", "aphids on my plant"],
+      "response": "Start with the gentlest methods: remove pests by hand, spray neem oil or soapy water, and encourage helpful insects like ladybirds. Use chemical pesticides only as a last resort and follow the label carefully."
+    },
+    {
+      "tag": "planting_season",
+      "patterns": ["when should i plant", "best season to plant", "planting time", "when to sow seeds", "which season for vegetables", "is now a good time to plant", "sowing time", "what month to plant", "planting calendar", "when to grow vegetables"],
+      "response": "Planting time depends on the crop and your region. As a general guide, plant warm-season crops (like tomato and chilli) after the cold passes, and cool-season crops (like spinach and peas) in cooler months. Tell me your crop and I can be more specific."
+    },
+    {
+      "tag": "soil",
+      "patterns": ["how to prepare soil", "what soil is best", "improve soil quality", "soil preparation", "my soil is poor", "how to make soil fertile", "what is good soil", "soil type", "soil health", "prepare the field"],
+      "response": "Good soil is loose, drains well, and is rich in organic matter. Mix in compost or manure, remove weeds and stones, and avoid working soil when it is too wet. Adding organic matter every season keeps it healthy."
+    },
+    {
+      "tag": "tomato_disease",
+      "patterns": ["my tomato has spots", "tomato leaf disease", "what is wrong with my tomato", "tomato leaves turning yellow", "check my tomato plant", "tomato disease detection", "tomato leaf problem", "sick tomato leaf", "tomato blight", "detect tomato disease", "spots on tomato leaves"],
+      "response": "I can detect tomato leaf diseases from a photo! Go to the Disease Detection page, upload a clear photo of the tomato leaf, and I will tell you the likely disease and what to do about it."
+    },
+    {
+      "tag": "harvest",
+      "patterns": ["when to harvest", "is my crop ready", "harvesting time", "how do i know when to pick", "best time to harvest vegetables", "when to pick vegetables", "harvest tips", "ready to harvest"],
+      "response": "Harvest most vegetables when they reach full colour and firmness but before they over-ripen. Harvest in the cool morning hours, handle gently to avoid bruising, and pick regularly to encourage more production."
+    },
+    {
+      "tag": "organic",
+      "patterns": ["how to farm organically", "organic farming tips", "farming without chemicals", "natural farming", "organic methods", "what is organic farming", "chemical free farming", "organic vegetables"],
+      "response": "Organic farming relies on compost and manure for nutrients, crop rotation and companion planting to reduce pests, and natural sprays like neem. It builds healthier soil over time and avoids synthetic chemicals."
+    },
+    {
+      "tag": "about",
+      "patterns": ["what can you do", "who are you", "help", "what is agrosansar", "how can you help me", "what do you do", "your features", "what can i ask", "tell me about yourself"],
+      "response": "I am AgroSansar, a bilingual farming assistant. I answer farming questions in English and Nepali, and I can detect tomato leaf diseases from a photo. Ask me anything about growing your crops!"
+    }
+  ]
+}

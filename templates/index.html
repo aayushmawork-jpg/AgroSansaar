@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSansar — AI Farming Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --green:#2e7d32; --dark:#1b5e20; --leaf:#e8f5e9; }
+        * { font-family: 'Poppins', sans-serif; }
+        body { color:#243018; }
+        .navbar { background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+        .navbar-brand { color:var(--green)!important; font-weight:800; font-size:1.4rem; }
+        .nav-link { color:#3a4a2f!important; font-weight:600; }
+        .btn-agro { background:var(--green); color:#fff; border:none; font-weight:600; }
+        .btn-agro:hover { background:var(--dark); color:#fff; }
+        .btn-out { border:2px solid var(--green); color:var(--green); background:#fff; font-weight:600; }
+        .btn-out:hover { background:var(--green); color:#fff; }
+        .hero { background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%); padding:5rem 0 5.5rem; }
+        .hero h1 { font-weight:800; font-size:3rem; line-height:1.15; color:var(--dark); }
+        .eyebrow { display:inline-block; background:#fff; color:var(--green); font-weight:600; padding:.35rem .9rem; border-radius:2rem; box-shadow:0 2px 8px rgba(0,0,0,.06); margin-bottom:1.2rem; }
+        .feature-card { background:#fff; border-radius:1.2rem; padding:2rem; height:100%; box-shadow:0 8px 24px rgba(0,0,0,.07); transition:transform .2s; }
+        .feature-card:hover { transform:translateY(-6px); }
+        .feature-icon { font-size:2.6rem; }
+        .section { padding:4.5rem 0; }
+        .step-num { width:48px; height:48px; border-radius:50%; background:var(--green); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-size:1.3rem; }
+        .cta-band { background:var(--green); color:#fff; border-radius:1.5rem; padding:3rem; }
+        footer { background:#1b5e20; color:#cfe8d2; padding:2rem 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">🌿 AgroSansar</a>
+            <div class="d-flex align-items-center gap-2">
+                <a class="nav-link d-none d-md-inline" href="#features">Features</a>
+                <a class="nav-link d-none d-md-inline" href="#how">How it works</a>
+                <a class="nav-link d-none d-md-inline" href="/detect">Detector</a>
+                <a class="btn btn-agro btn-sm px-3" href="/chat">Open Chat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container text-center" style="max-width:820px;">
+            <span class="eyebrow">नमस्ते 🙏 Welcome to AgroSansar</span>
+            <h1>Smarter farming,<br>in your language.</h1>
+            <p class="lead mt-3 mb-4 text-secondary">
+                Your free AI farming companion. Ask any question by voice or text — in
+                <strong>Nepali or English</strong> — and detect crop diseases from a single photo.
+            </p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="/chat" class="btn btn-agro btn-lg px-4">💬 Start Chatting</a>
+                <a href="/detect" class="btn btn-out btn-lg px-4">🍅 Detect a Disease</a>
+            </div>
+            <p class="text-secondary mt-4 mb-0"><small>Built for the farmers of Nepal 🇳🇵</small></p>
+        </div>
+    </header>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color:var(--dark);">Everything a farmer needs</h2>
+                <p class="text-secondary">Two powerful AI helpers, one simple app.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">🗣️</div>
+                        <h5 class="fw-bold mt-3">Talk in Your Language</h5>
+                        <p class="text-secondary mb-0">Speak or type in Nepali or English. AgroSansar understands you and even reads the answers aloud.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">🍅</div>
+                        <h5 class="fw-bold mt-3">Spot Diseases Instantly</h5>
+                        <p class="text-secondary mb-0">Upload a photo of a tomato leaf. Our AI names the disease in seconds and tells you how to treat it.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">🌾</div>
+                        <h5 class="fw-bold mt-3">Practical Farm Advice</h5>
+                        <p class="text-secondary mb-0">Watering, fertilizer, pests, soil, seasons — get clear, trustworthy guidance whenever you need it.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" style="background:var(--leaf);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color:var(--dark);">How it works</h2>
+                <p class="text-secondary">Three simple steps.</p>
+            </div>
+            <div class="row text-center g-4">
+                <div class="col-md-4">
+                    <div class="step-num">1</div>
+                    <h6 class="fw-bold">Ask or Snap</h6>
+                    <p class="text-secondary mb-0">Type, speak, or upload a leaf photo.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-num">2</div>
+                    <h6 class="fw-bold">AI Analyses</h6>
+                    <p class="text-secondary mb-0">Our chatbot and disease model get to work.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-num">3</div>
+                    <h6 class="fw-bold">Get Answers</h6>
+                    <p class="text-secondary mb-0">Clear advice and treatment tips, in your language.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-band text-center">
+                <h2 class="fw-bold mb-2">Ready to grow smarter?</h2>
+                <p class="mb-4">Start a conversation with AgroSansar — it's free.</p>
+                <a href="/chat" class="btn btn-light btn-lg px-4 fw-bold" style="color:var(--green);">Open AgroSansar Chat →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <div class="fw-bold mb-1">🌿 AgroSansar</div>
+            <small>AI-powered bilingual farming assistant · Final Year Project 2026</small>
+        </div>
+    </footer>
+
+</body>
+</html>
